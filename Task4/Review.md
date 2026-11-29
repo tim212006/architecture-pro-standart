@@ -52,23 +52,15 @@
 ## Ссылки на материалы Task 4
 
 ### Основные документы
-- **[ADR-002-rates-to-call-centers.md](./ADR-002-rates-to-call-centers.md)** - ADR по передаче ставок в кол-центры
-- **[tasks-and-roadmap.md](./tasks-and-roadmap.md)** - Список задач и roadmap
+- **[[ADR-002-rates-to-call-centers|ADR-002-rates-to-call-centers.md]]** - ADR по передаче ставок в кол-центры
+- **[[tasks-and-roadmap|tasks-and-roadmap.md]]** - Список задач и roadmap
 
 ### Диаграммы (изображения)
-- **[c4-context.png](./c4-context.png)** - C4-диаграмма контекста
-- **[c4-components.png](./c4-components.png)** - C4-диаграмма компонентов
-- **[roadmap.png](./roadmap.png)** - Visual Roadmap на 6 месяцев + год
+- **[[Спринт 3 Работа с требованиями и стейкхолдерами/Проектная работа 3/architecture-pro-standart/Task4/c4-context.png|c4-context.png]]** - C4-диаграмма контекста
+- **[[Спринт 3 Работа с требованиями и стейкхолдерами/Проектная работа 3/architecture-pro-standart/Task4/c4-components.png|c4-components.png]]** - C4-диаграмма компонентов
+- **[[roadmap.png]]** - Visual Roadmap на 6 месяцев + год
 
 ### Исходные файлы
-- **[c4-context.puml](./c4-context.puml)** - PlantUML исходный код диаграммы контекста
-- **[c4-components.puml](./c4-components.puml)** - PlantUML исходный код диаграммы компонентов
-- **[roadmap.drawio](./roadmap.drawio)** - Исходный файл draw.io roadmap
-
-## Примечания
-
-- Всего создано 3 изображения (2 C4 + 1 roadmap)
-- Решение поддерживает два канала: API для собственного кол-центра и файлы для партнёрского
-- Формат файла файл ставок содержит только разрешённые данные без персональных данных
-- Повторная передача файлов поддерживается без создания новой версии ставок
-- Roadmap охватывает как MVP (6 месяцев), так и целевое состояние (1 год)
+- **[[Спринт 3 Работа с требованиями и стейкхолдерами/Проектная работа 3/architecture-pro-standart/Task4/c4-context.puml|c4-context.puml]]** - PlantUML исходный код диаграммы контекста
+- **[[Спринт 3 Работа с требованиями и стейкхолдерами/Проектная работа 3/architecture-pro-standart/Task4/c4-components.puml|c4-components.puml]]** - PlantUML исходный код диаграммы компонентов
+- **[[roadmap.drawio]]** - Исходный файл draw.io roadmap
