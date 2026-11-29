@@ -1,0 +1,103 @@
+@startuml
+!include <C4/C4_Container>
+
+title Текущая схема интеграции приложений банка «Стандарт»
+
+Person(client, "Клиент")
+Person(prospect, "Потенциальный клиент")
+Person(branch, "Сотрудник отделения")
+Person(deposit, "Депозитный бэк-офис")
+Person(credit, "Кредитный бэк-офис")
+Person(callOperator, "Оператор собственного кол-центра")
+
+System(site, "Сайт", "PHP + React\nМаркетинговый канал")
+System(ibank, "Интернет-банк", "ASP.NET MVC 4.5 / .NET Framework 4.5\nMS SQL")
+System(abs, "АБС", "Delphi + Oracle + PL/SQL\nУчёт операций и банковских продуктов")
+System(callSystem, "Система кол-центра", "React + Java Spring Boot + PostgreSQL")
+System_Ext(partner, "Партнёрский кол-центр", "Внешняя система, получает ставки файлами")
+System(flow, "Кредитный конвейер", "Camunda + Oracle")
+System(scoring, "Система кредитного скоринга", "Python + Flask + PostgreSQL")
+System_Ext(bureau, "Бюро кредитных историй", "Внешний REST API")
+System_Ext(sms, "SMS-шлюз", "Телеком-оператор")
+
+Rel(client, ibank, "Платежи и текущие счета")
+Rel(prospect, site, "Просматривает маркетинговую информацию")
+Rel(branch, abs, "Операции, заявки и документы")
+Rel(deposit, abs, "Согласует ставки и открывает депозиты")
+Rel(credit, abs, "Создаёт кредитные заявки")
+Rel(callOperator, callSystem, "Обрабатывает обращения")
+Rel(callSystem, abs, "Передаёт обращения и заявки")
+Rel(ibank, abs, "Прямая интеграция с текущей системой")
+Rel(deposit, credit, "Данные о кредитном риске по email")
+Rel(abs, flow, "Пакет заявок раз в сутки")
+Rel(flow, scoring, "Запрос скоринга")
+Rel(scoring, abs, "Данные клиента и история платежей")
+Rel(scoring, bureau, "Онлайн-запрос кредитной истории")
+Rel(abs, sms, "SMS после банковских операций")
+Rel(partner, site, "Получает обращения через бизнес-процесс")
+Rel(partner, deposit, "Получает актуальные ставки файлами")
+
+' ===== Дополнительно: Процесс кредитования =====
+note right of flow
+  Процесс кредитования:
+  1. Заявки из АБС раз в сутки
+  2. Запрос скоринга через API
+  3. Бюро кредитных историй (онлайн)
+  4. Результат возвращается в АБС
+end note
+
+' ===== Дополнительно: Онлайн-каналы (планируемые изменения) =====
+note bottom of site
+  * - Планируемые онлайн-заявки на депозит и кредит
+end note
+
+' ===== Диаграмма последовательностей: Текущий процесс кредитования =====
+@enduml
+@startuml
+title Текущий процесс кредитования в банке «Стандарт»
+actor Клиент
+participant "Сотрудник отделения" as branch
+participant "АБС" as abs
+participant "Кредитный конвейер" as flow
+participant "Система скоринга" as scoring
+participant "Бюро КИ" as bureau
+
+Клиент -> branch: Подает заявку на кредит
+activate branch
+branch -> abs: Создает заявку в АБС
+activate abs
+abs --> branch: Подтверждение создания заявки
+deactivate abs
+
+loop Каждые 24 часа
+    abs -> flow: Пакетная передача заявок
+    activate flow
+    flow --> abs: Подтверждение приема
+    deactivate flow
+end
+
+flow -> scoring: Запрос скоринга
+activate scoring
+scoring -> bureau: Запрос кредитной истории (REST API)
+activate bureau
+bureau --> scoring: Данные из БКИ
+deactivate bureau
+scoring -> abs: Запрос истории платежей
+activate abs
+abs --> scoring: История платежей
+deactivate abs
+scoring --> flow: Результат скоринга (рейтинг, решение)
+deactivate scoring
+
+flow -> abs: Передача решения о кредите
+activate abs
+abs --> flow: Подтверждение
+deactivate abs
+
+alt Если кредит одобрен
+    abs -> abs: Открытие кредита
+    abs -> sms: Отправка SMS клиенту
+else Если кредит отклонен
+    abs -> flow: Отправка уведомления об отказе
+end
+@enduml

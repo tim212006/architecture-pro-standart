@@ -1,0 +1,61 @@
+<mxfile host="app.diagrams.net" modified="2026-11-27T00:00:00.000Z" agent="drawio" version="32.5.5" type="device">
+  <diagram id="roadmap" name="RoadMap">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="RoadMap: передача ставок в кол-центры (MVP, 6 месяцев) + годовой горизонт" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1200" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Timeline header (months 1..6 for MVP, 7..12 for year horizon) -->
+        <mxCell id="hdrM1" value="Месяц 1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="320" y="60" width="140" height="30" as="geometry"/></mxCell>
+        <mxCell id="hdrM2" value="Месяц 2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="460" y="60" width="140" height="30" as="geometry"/></mxCell>
+        <mxCell id="hdrM3" value="Месяц 3" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="600" y="60" width="140" height="30" as="geometry"/></mxCell>
+        <mxCell id="hdrM4" value="Месяц 4" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="740" y="60" width="140" height="30" as="geometry"/></mxCell>
+        <mxCell id="hdrM5" value="Месяц 5" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="880" y="60" width="140" height="30" as="geometry"/></mxCell>
+        <mxCell id="hdrM6" value="Месяц 6" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="1020" y="60" width="140" height="30" as="geometry"/></mxCell>
+        <mxCell id="hdrY" value="Год (7–12)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="1160" y="60" width="120" height="30" as="geometry"/></mxCell>
+
+        <!-- Row labels -->
+        <mxCell id="lblAbs" value="АБС" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="40" y="110" width="260" height="30" as="geometry"/></mxCell>
+        <mxCell id="lblDep" value="Депозитный контур" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="40" y="150" width="260" height="30" as="geometry"/></mxCell>
+        <mxCell id="lblChan" value="Сайт / Интернет-банк" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="40" y="190" width="260" height="30" as="geometry"/></mxCell>
+        <mxCell id="lblCC" value="Собственный кол-центр" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="40" y="230" width="260" height="30" as="geometry"/></mxCell>
+        <mxCell id="lblPart" value="Партнёрский кол-центр" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="40" y="270" width="260" height="30" as="geometry"/></mxCell>
+        <mxCell id="lblCross" value="Безопасность / Эксплуатация / QA" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="40" y="310" width="260" height="30" as="geometry"/></mxCell>
+
+        <!-- Bars: АБС row -->
+        <mxCell id="abs1" value="Источник ставок + интерфейс публикации" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6C8EBF;strokeColor=#4B6EAF;" vertex="1" parent="1"><mxGeometry x="320" y="110" width="280" height="22" as="geometry"/></mxCell>
+        <mxCell id="abs2" value="Интерфейс чтения ставок" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6C8EBF;strokeColor=#4B6EAF;" vertex="1" parent="1"><mxGeometry x="600" y="110" width="280" height="22" as="geometry"/></mxCell>
+
+        <!-- Bars: Депозитный контур row -->
+        <mxCell id="dep1" value="Модель и управление версиями ставок" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#82B366;strokeColor=#66993C;" vertex="1" parent="1"><mxGeometry x="320" y="150" width="280" height="22" as="geometry"/></mxCell>
+        <mxCell id="dep2" value="API ставок для кол-центра" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#82B366;strokeColor=#66993C;" vertex="1" parent="1"><mxGeometry x="600" y="150" width="280" height="22" as="geometry"/></mxCell>
+        <mxCell id="dep3" value="Экспорт файла + реестр доставки и retry" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#82B366;strokeColor=#66993C;" vertex="1" parent="1"><mxGeometry x="780" y="150" width="250" height="22" as="geometry"/></mxCell>
+
+        <!-- Bars: сайт/интернет-банк -->
+        <mxCell id="chan1" value="Подключение ставок (сайт)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#9673A6;strokeColor=#6B4B82;" vertex="1" parent="1"><mxGeometry x="600" y="190" width="140" height="22" as="geometry"/></mxCell>
+        <mxCell id="chan2" value="Подключение ставок (интернет-банк)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#9673A6;strokeColor=#6B4B82;" vertex="1" parent="1"><mxGeometry x="740" y="190" width="140" height="22" as="geometry"/></mxCell>
+
+        <!-- Bars: собственный кол-центр -->
+        <mxCell id="cc1" value="Отображение ставок у оператора" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E39F67;strokeColor=#B87400;" vertex="1" parent="1"><mxGeometry x="740" y="230" width="280" height="22" as="geometry"/></mxCell>
+
+        <!-- Bars: партнёрский кол-центр -->
+        <mxCell id="part1" value="Согласование схемы и загрузки файла" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E39F67;strokeColor=#B87400;" vertex="1" parent="1"><mxGeometry x="600" y="270" width="280" height="22" as="geometry"/></mxCell>
+
+        <!-- Bars: безопасность/эксплуатация/QA -->
+        <mxCell id="cross1" value="Шифрование/доступ/внешний обмен" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#B3B3B3;strokeColor=#7A7A7A;" vertex="1" parent="1"><mxGeometry x="320" y="310" width="280" height="22" as="geometry"/></mxCell>
+        <mxCell id="cross2" value="Мониторинг и алерты" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#B3B3B3;strokeColor=#7A7A7A;" vertex="1" parent="1"><mxGeometry x="880" y="310" width="150" height="22" as="geometry"/></mxCell>
+        <mxCell id="cross3" value="Контрактное/нагрузочное тестирование" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#B3B3B3;strokeColor=#7A7A7A;" vertex="1" parent="1"><mxGeometry x="1020" y="310" width="180" height="22" as="geometry"/></mxCell>
+
+        <!-- MVP milestone -->
+        <mxCell id="ms1" value="MVP: кол-центры получают ставки" style="shape=mxgraph.milestone;stemColor=#D79B00;fillColor=#FFE6CC;strokeColor=#D79B00;horizontal=0;" vertex="1" parent="1"><mxGeometry x="1020" y="340" width="18" height="120" as="geometry"/></mxCell>
+
+        <!-- Year horizon (7-12) summary block -->
+        <mxCell id="yearNote" value="Год (7–12): автоматизация статусов → авт. открытие депозита без бэк-офиса → поддержка отделений → подготовка онлайн-кредитования" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;verticalAlign=middle;align=left;spacing=8;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="1048" y="110" width="232" height="222" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

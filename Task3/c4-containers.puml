@@ -1,0 +1,49 @@
+@startuml
+!include <C4/C4_Container>
+title MVP онлайн-заявки на депозит. Контейнеры
+
+Person(customer, "Клиент")
+Person(bo, "Сотрудник депозитного бэк-офиса")
+
+System_Boundary(solution, "Депозитный онлайн-контур") {
+    Container(site, "Сайт", "PHP/React", "Каталог и заявка нового клиента")
+    Container(ibankWeb, "Web-интерфейс интернет-банка", "ASP.NET MVC 4.5", "Интерфейс клиента")
+    Container(ibankApi, "API интернет-банка", ".NET Framework 4.5", "Клиентский контекст и вызов депозитного API")
+    Container(depositApi, "Депозитный API", "REST/HTTPS", "Заявки, ставки и статусы")
+    Container(rateService, "Сервис ставок", "REST/HTTPS", "Актуальные и персональные ставки")
+    ContainerDb(rateDb, "Хранилище ставок", "MS SQL или Oracle-compatible", "Версии ставок и аудит")
+    Container(applicationService, "Сервис заявок", "REST + worker", "Жизненный цикл заявки и retry")
+    ContainerDb(applicationDb, "Хранилище заявок", "MS SQL или Oracle-compatible", "Заявки и аудит")
+    Container(absAdapter, "Адаптер АБС", "Согласованный банковский интерфейс", "Изолирует онлайн-контур от АБС")
+    Container(boUi, "Рабочее место бэк-офиса", "Web или интерфейс АБС", "Проверка заявки")
+}
+
+System_Boundary(absBoundary, "АБС") {
+    Container(absUi, "Интерфейс АБС", "Delphi", "Работа сотрудников")
+    Container(absLogic, "Бизнес-логика депозитов", "PL/SQL", "Правила и открытие депозита")
+    ContainerDb(absDb, "База АБС", "Oracle", "Счета, клиенты и операции")
+    Container(absSms, "SMS-компонент АБС", "Существующая функция", "Банковские уведомления")
+}
+
+System_Ext(callSystem, "Система кол-центра", "Обращения с сайта")
+System_Ext(sms, "SMS-шлюз", "Телеком-оператор")
+
+Rel(customer, site, "Просматривает ставки и отправляет заявку")
+Rel(customer, ibankWeb, "Работает с депозитом")
+Rel(site, depositApi, "HTTPS/REST")
+Rel(ibankWeb, ibankApi, "Внутренний вызов")
+Rel(ibankApi, depositApi, "HTTPS/REST")
+Rel(depositApi, rateService, "Запрашивает ставку")
+Rel(rateService, rateDb, "Читает версии")
+Rel(depositApi, applicationService, "Создаёт заявку")
+Rel(applicationService, applicationDb, "Сохраняет заявку")
+Rel(applicationService, absAdapter, "Передаёт подтверждённую заявку")
+Rel(absAdapter, absLogic, "Банковский интерфейс")
+Rel(absUi, absLogic, "Работа сотрудника")
+Rel(absLogic, absDb, "Операции и правила")
+Rel(bo, boUi, "Обрабатывает заявку")
+Rel(boUi, absUi, "Подтверждает условия")
+Rel(absLogic, absSms, "Событие уведомления")
+Rel(absSms, sms, "Отправляет SMS")
+Rel(depositApi, callSystem, "Передаёт заявку нового клиента")
+@enduml

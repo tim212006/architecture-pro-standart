@@ -1,0 +1,41 @@
+@startuml
+!include <C4/C4_Context>
+
+title MVP онлайн-заявки на депозит. Контекст
+
+Person(customer, "Клиент", "Подаёт заявку через сайт или интернет-банк")
+Person(bo, "Сотрудник депозитного бэк-офиса", "Проверяет и подтверждает заявку")
+Person(callOperator, "Оператор кол-центра", "Консультирует клиента")
+
+System(site, "Сайт", "Показывает ставки и принимает заявки")
+System(ibank, "Интернет-банк", "Показывает персональные ставки и принимает заявки")
+System(depositApi, "Депозитный API", "Ставки, заявки и синхронизация с АБС")
+System(rateService, "Сервис ставок", "Актуальные и персональные ставки")
+SystemDb(rateDb, "Хранилище ставок", "Версии ставок и аудит")
+System(applicationService, "Сервис заявок", "Жизненный цикл заявки и retry")
+SystemDb(applicationDb, "Хранилище заявок", "Заявки и аудит")
+System(absAdapter, "Адаптер АБС", "Изолирует депозитный контур от АБС")
+System(callAdapter, "Адаптер кол-центра", "Передача обращений в систему подрядчика")
+System(smsAdapter, "SMS-адаптер", "Интеграция с АБС для уведомлений")
+
+System_Ext(abs, "АБС", "Система учёта и открытия депозитов")
+System_Ext(callSystem, "Система кол-центра (подрядчик)", "Хранит обращения и задачи")
+System_Ext(sms, "SMS-шлюз", "Телеком-оператор")
+
+Rel(customer, site, "Просматривает ставки и отправляет заявку")
+Rel(customer, ibank, "Просматривает ставки и подтверждает заявку")
+Rel(site, depositApi, "HTTPS/REST")
+Rel(ibank, depositApi, "HTTPS/REST")
+Rel(depositApi, rateService, "Запрашивает ставку")
+Rel(rateService, rateDb, "Читает версии")
+Rel(depositApi, applicationService, "Создаёт заявку")
+Rel(applicationService, applicationDb, "Сохраняет заявку")
+Rel(applicationService, absAdapter, "Передаёт подтверждённую заявку")
+Rel(absAdapter, abs, "Банковский интерфейс")
+Rel(bo, abs, "Подтверждает условия депозита")
+Rel(abs, callSystem, "Передаёт обращение нового клиента")
+Rel(callOperator, callSystem, "Обрабатывает обращение")
+Rel(depositApi, smsAdapter, "Уведомления о ставке и открытии")
+Rel(smsAdapter, sms, "Отправка SMS")
+
+@enduml

@@ -1,0 +1,179 @@
+@startuml
+title MVP Онлайн-заявка на депозит (с сайта)
+actor Клиент
+participant "Сайт" as site
+participant "Депозитный API" as depApi
+participant "Хранилище заявок" as appDb
+participant "Сервис ставок" as rateService
+participant "Адаптер АБС" as absAdapter
+participant "АБС" as abs
+participant "SMS-адаптер" as smsAdapter
+participant "SMS-шлюз" as sms
+
+Клиент -> site: Просматривает ставки
+site -> rateService: GET /rates
+activate rateService
+rateService --> site: Список ставок
+deactivate rateService
+
+Клиент -> site: Вводит ФИО и телефон
+site -> depApi: POST /deposit-application
+activate depApi
+depApi -> appDb: POST /applications (черновик)
+activate appDb
+appDb --> depApi: applicationId
+deactivate appDb
+
+depApi -> rateService: GET /rate (персональная ставка)
+activate rateService
+rateService --> depApi: Персональная ставка
+deactivate rateService
+
+depApi -> absAdapter: POST /call-request (обращение)
+activate absAdapter
+absAdapter --> depApi: callId
+deactivate absAdapter
+
+depApi --> site: applicationId
+deactivate depApi
+
+note right of site: Оператор кол-центра вызывает клиента
+
+site -> absAdapter: GET /call-status/{callId}
+activate absAdapter
+absAdapter --> site: Статус и данные
+deactivate absAdapter
+
+Клиент -> site: Подтверждает заявку (через кол-центр)
+absAdapter -> depApi: PUT /deposit-application/{id}/confirmed
+activate depApi
+depApi -> rateService: Проверяет актуальную ставку
+activate rateService
+rateService --> depApi: Актуальная ставка
+deactivate rateService
+
+depApi -> absAdapter: POST /deposit-confirm (через адаптер)
+activate absAdapter
+absAdapter -> abs: PUT /deposit/{id}/confirm
+activate abs
+abs --> absAdapter: depositId
+deactivate abs
+absAdapter --> depApi: success
+deactivate absAdapter
+
+depApi -> smsAdapter: POST /notify (о ставке)
+activate smsAdapter
+smsAdapter -> sms: POST /send-sms
+activate sms
+sms --> smsAdapter: deliveryId
+deactivate sms
+smsAdapter --> depApi: success
+deactivate smsAdapter
+
+depApi --> site: success: true
+deactivate depApi
+@enduml
+
+@startuml
+title MVP Онлайн-заявка на депозит (из интернет-банка)
+actor Клиент
+participant "Интернет-банк" as ibank
+participant "API интернет-банка" as ibankApi
+participant "Депозитный API" as depApi
+participant "Хранилище заявок" as appDb
+participant "Сервис ставок" as rateService
+participant "Адаптер АБС" as absAdapter
+participant "АБС" as abs
+participant "SMS-адаптер" as smsAdapter
+participant "SMS-шлюз" as sms
+
+Клиент -> ibank: Авторизация
+activate ibank
+ibank --> Клиент: Доступ к личному кабинету
+deactivate ibank
+
+Клиент -> ibank: Выбирает депозит и сумму
+activate ibank
+ibank -> ibankApi: GET /personal-rates
+activate ibankApi
+ibankApi -> rateService: GET /rate
+activate rateService
+rateService --> ibankApi: Персональная ставка
+deactivate rateService
+ibankApi --> ibank: rate, conditions
+deactivate ibankApi
+ibank --> Клиент: Персональные ставки
+deactivate ibank
+
+Клиент -> ibank: Вводит данные счета
+activate ibank
+ibank -> ibankApi: POST /deposit-application
+activate ibankApi
+ibankApi -> depApi: POST /deposit-application
+activate depApi
+depApi -> appDb: POST /applications
+activate appDb
+appDb --> depApi: applicationId
+deactivate appDb
+
+depApi -> smsAdapter: POST /verify (запрос SMS)
+activate smsAdapter
+smsAdapter -> sms: POST /send-code
+activate sms
+sms --> smsAdapter: codeId
+deactivate sms
+smsAdapter --> depApi: smsRequired: true, codeId
+deactivate smsAdapter
+
+depApi --> ibankApi: smsRequired: true
+deactivate depApi
+ibankApi --> ibank: smsRequired: true
+deactivate ibankApi
+
+Клиент -> ibank: Вводит SMS-код
+activate ibank
+ibank -> ibankApi: POST /deposit-application/{id}/confirm
+activate ibankApi
+ibankApi -> depApi: POST /deposit-application/{id}/confirm
+activate depApi
+depApi -> rateService: Проверяет ставку
+activate rateService
+rateService --> depApi: Актуальная ставка
+deactivate rateService
+
+depApi -> absAdapter: POST /deposit-confirm (через адаптер)
+activate absAdapter
+absAdapter -> abs: PUT /deposit/{id}/confirm
+activate abs
+abs --> absAdapter: depositId
+deactivate abs
+absAdapter --> depApi: success
+deactivate absAdapter
+
+depApi -> smsAdapter: POST /notify (о ставке и открытии)
+activate smsAdapter
+smsAdapter -> sms: POST /send-sms
+activate sms
+sms --> smsAdapter: deliveryId
+deactivate sms
+smsAdapter --> depApi: success
+deactivate smsAdapter
+
+depApi --> ibankApi: success: true
+deactivate depApi
+ibankApi --> ibank: success: true
+deactivate ibankApi
+
+Клиент -> ibank: GET /deposit/{id}
+activate ibank
+ibank -> ibankApi: GET /deposit-status
+activate ibankApi
+ibankApi -> depApi: GET /deposit-status
+activate depApi
+depApi --> ibankApi: status: confirmed
+deactivate depApi
+ibankApi --> ibank: status: confirmed
+deactivate ibankApi
+ibank --> Клиент: status: confirmed
+deactivate ibank
+@enduml

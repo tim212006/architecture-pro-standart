@@ -1,0 +1,43 @@
+@startuml
+!include <C4/C4_Component>
+title Кредитный интеграционный контур. Компоненты
+
+Container_Boundary(credit, "Кредитный интеграционный контур") {
+    Component(creditApi, "Credit Application API", "REST/HTTPS", "Приём заявок")
+    Component(applicationRepo, "Application Repository", "Database", "Заявки и статусы")
+    Component(preApproval, "Pre-approval Service", "Service", "Предодобренные предложения")
+    Component(scoringOrchestrator, "Scoring Orchestrator", "Service", "Контролируемый вызов скоринга")
+    Component(bureauAdapter, "Credit Bureau Adapter", "REST client", "Вызов Бюро кредитных историй")
+    Component(absAdapter, "ABS Adapter", "Integration adapter", "Связь с АБС")
+    Component(flowAdapter, "Credit Flow Adapter", "Integration adapter", "Связь с Camunda")
+    Component(statusService, "Status Service", "Service", "Единая модель статусов")
+    Component(notification, "Notification Adapter", "Service", "SMS-сообщения")
+}
+
+System_Ext(site, "Сайт", "Канал нового клиента")
+System_Ext(ibank, "Интернет-банк", "Канал существующего клиента")
+System_Ext(abs, "АБС", "Oracle и PL/SQL")
+System_Ext(flow, "Кредитный конвейер", "Camunda, Oracle и Java")
+System_Ext(scoring, "Система скоринга", "Python/Flask и PostgreSQL")
+System_Ext(bureau, "Бюро кредитных историй", "Внешний REST API")
+System_Ext(sms, "SMS-шлюз", "Телеком-оператор")
+
+Rel(site, creditApi, "HTTPS: новая заявка")
+Rel(ibank, creditApi, "HTTPS: заявка и подтверждение")
+Rel(creditApi, applicationRepo, "Сохраняет заявку")
+Rel(creditApi, preApproval, "Проверяет предложение")
+Rel(preApproval, applicationRepo, "Читает срок и версию")
+Rel(creditApi, scoringOrchestrator, "Запускает оценку")
+Rel(scoringOrchestrator, scoring, "REST: скоринг")
+Rel(scoringOrchestrator, bureauAdapter, "Запрашивает данные")
+Rel(bureauAdapter, bureau, "REST: кредитная история")
+Rel(creditApi, absAdapter, "Связывает с клиентом")
+Rel(absAdapter, abs, "Банковский интерфейс")
+Rel(creditApi, flowAdapter, "Передаёт заявку")
+Rel(flowAdapter, flow, "API или пакетный контракт")
+Rel(flow, statusService, "Статус обработки")
+Rel(absAdapter, statusService, "Статус учёта")
+Rel(statusService, applicationRepo, "Сохраняет историю")
+Rel(statusService, notification, "Событие статуса")
+Rel(notification, sms, "SMS клиенту")
+@enduml

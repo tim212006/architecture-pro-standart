@@ -1,0 +1,21 @@
+@startuml
+!include <C4/C4_Context>
+title Передача депозитных ставок в кол-центры. Контекст
+
+Person(bankOperator, "Уполномоченный сотрудник банка", "Публикует версию ставок")
+Person(callOperator, "Оператор собственного кол-центра", "Консультирует клиента")
+Person(partnerOperator, "Оператор партнёрского кол-центра", "Использует импортированный файл")
+
+System(ratePlatform, "Депозитный контур ставок", "Источник ставок, версии, аудит и экспорт")
+System(callSystem, "Система собственного кол-центра", "Получает ставки по API")
+System(partnerSystem, "Система партнёрского кол-центра", "Принимает ставки файлами")
+System(fileGateway, "Защищённый файловый обмен", "Передаёт файл во внешний контур")
+
+Rel(bankOperator, ratePlatform, "Публикует версию ставок")
+Rel(callSystem, ratePlatform, "Запрашивает актуальные ставки")
+Rel(ratePlatform, callSystem, "Возвращает версию ставок")
+Rel(ratePlatform, fileGateway, "Передаёт проверенный файл")
+Rel(fileGateway, partnerSystem, "Передаёт файл и получает подтверждение")
+Rel(callOperator, callSystem, "Консультирует клиента")
+Rel(partnerOperator, partnerSystem, "Использует ставки")
+@enduml

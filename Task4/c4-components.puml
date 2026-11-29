@@ -1,0 +1,30 @@
+@startuml
+!include <C4/C4_Component>
+title Депозитный контур ставок. Компоненты
+
+Container_Boundary(platform, "Депозитный контур") {
+    Component(rateApi, "Rate Management API", "REST/HTTPS", "Публикация и чтение ставок")
+    Component(rateRepository, "Rate Repository", "Repository", "Версии и периоды действия")
+    Component(validator, "File and Rate Validator", "Validation", "Проверка схемы и значений")
+    Component(exportWorker, "Partner Export Worker", "Worker", "Формирование файла")
+    Component(fileGateway, "File Exchange Gateway", "Secure file exchange", "Передача файла")
+    Component(deliveryRegistry, "Delivery Registry", "Database", "Версии, checksum и retry")
+    Component(audit, "Audit and Notification", "Audit/alerting", "Аудит и уведомления")
+}
+
+System_Ext(abs, "АБС", "Источник согласованных ставок")
+System_Ext(callSystem, "Система собственного кол-центра", "Потребитель API")
+System_Ext(partner, "Система партнёрского кол-центра", "Потребитель файла")
+
+Rel(abs, rateApi, "Публикует ставки")
+Rel(callSystem, rateApi, "Запрашивает текущую версию")
+Rel(rateApi, rateRepository, "Читает и сохраняет версии")
+Rel(rateApi, exportWorker, "Запускает экспорт")
+Rel(exportWorker, validator, "Проверяет файл")
+Rel(validator, fileGateway, "Передаёт валидный файл")
+Rel(fileGateway, partner, "Передаёт файл")
+Rel(fileGateway, deliveryRegistry, "Сохраняет статус и checksum")
+Rel(deliveryRegistry, exportWorker, "Запускает retry")
+Rel(rateApi, audit, "Пишет аудит публикации")
+Rel(fileGateway, audit, "Пишет аудит доставки")
+@enduml
